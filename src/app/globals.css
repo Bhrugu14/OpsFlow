@@ -1,0 +1,509 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --ink: #16181d;
+  --muted: #626976;
+  --line: #dfe3ea;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --rose: #b42318;
+  --amber: #a15c07;
+  --green: #16794c;
+  --blue: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  gap: 44px;
+  align-items: center;
+  max-width: 1180px;
+  min-height: 66vh;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.dashboardHeader h1 {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+.heroCopy {
+  max-width: 660px;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.heroActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-weight: 750;
+}
+
+.primaryAction {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondaryAction {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.systemPanel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 18px 50px rgb(28 33 42 / 8%);
+}
+
+.companyList,
+.infraList {
+  display: grid;
+  gap: 12px;
+}
+
+.companyList span,
+.infraList span,
+.apiNode {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafbfc;
+  padding: 14px;
+  font-weight: 700;
+}
+
+.apiNode {
+  background: #e9f7f5;
+  color: var(--accent-strong);
+}
+
+.capabilityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto 40px;
+}
+
+.capability {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 20px;
+}
+
+.capability h2 {
+  margin: 16px 0 6px;
+  font-size: 1rem;
+}
+
+.capability p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.appFrame {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: #fff;
+  padding: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 28px;
+  font-size: 1.1rem;
+  font-weight: 850;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+
+.sidebar nav a {
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.sidebar nav a.active {
+  background: #e9f7f5;
+  color: var(--accent-strong);
+}
+
+.sidebarFooter {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sidebarFooter button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.workspace {
+  min-width: 0;
+  padding: 20px 28px 36px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.searchBox {
+  display: flex;
+  width: min(560px, 100%);
+  height: 42px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.searchBox input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+}
+
+.profileChip {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 9px 12px;
+  font-weight: 750;
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.dashboardHeader h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.dashboardMetrics {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dashboardMetrics span {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.kanbanBoard {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.kanbanColumn {
+  min-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eef1f5;
+  padding: 10px;
+}
+
+.kanbanColumn.columnOver {
+  border-color: var(--accent);
+  background: #e2f3f0;
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 4px 10px;
+}
+
+.columnHeader h2 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.columnHeader span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.ticketStack {
+  display: grid;
+  min-height: 460px;
+  align-content: start;
+  gap: 10px;
+}
+
+.ticketCard {
+  cursor: grab;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgb(28 33 42 / 5%);
+}
+
+.ticketCard.dragging {
+  opacity: 0.65;
+}
+
+.ticketMeta,
+.ticketFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ticketCard h3 {
+  margin: 12px 0 18px;
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+.priorityLow {
+  color: var(--green);
+}
+
+.priorityMedium {
+  color: var(--blue);
+}
+
+.priorityHigh {
+  color: var(--amber);
+}
+
+.priorityUrgent {
+  color: var(--rose);
+}
+
+.profileActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.profileActions button {
+  cursor: pointer;
+}
+
+.authShell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+.authCard {
+  display: grid;
+  gap: 14px;
+  width: min(400px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 32px;
+  box-shadow: 0 18px 50px rgb(28 33 42 / 8%);
+}
+
+.authCard h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.authCard label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.authCard input {
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.authCard .primaryAction {
+  justify-content: center;
+  margin-top: 4px;
+  border: 0;
+  cursor: pointer;
+}
+
+.authCard .primaryAction:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.authError {
+  margin: 0;
+  color: var(--rose);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.authAside {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.authAside a {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    padding: 22px;
+  }
+
+  .hero,
+  .capabilityGrid,
+  .appFrame,
+  .dashboardHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .dashboardHeader {
+    display: grid;
+  }
+
+  .systemPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .capabilityGrid {
+    display: grid;
+  }
+
+  .appFrame {
+    display: block;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sidebar nav,
+  .sidebarFooter {
+    display: none;
+  }
+
+  .workspace {
+    padding: 18px;
+  }
+
+  .dashboardMetrics {
+    justify-content: flex-start;
+  }
+}
