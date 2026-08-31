@@ -34,3 +34,7 @@ yarn-error.log*
 
 # prisma
 prisma/*.db
+
+# load testing
+/loadtest/.venv
+

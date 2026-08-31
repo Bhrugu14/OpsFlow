@@ -62,6 +62,18 @@ docker build -t opsflow .
 docker run --rm -p 3000:3000 --env-file .env opsflow   # runs migrate deploy, then next start
 ```
 
+## Load testing
+
+A Locust load test lives in [`loadtest/`](loadtest/README.md). It logs in as the
+seeded accounts and drives the ticket, search, and board endpoints under
+concurrency to show that indexed queries + cursor pagination hold up.
+
+```bash
+python3 -m venv loadtest/.venv
+loadtest/.venv/bin/pip install -r loadtest/requirements.txt
+loadtest/.venv/bin/locust -f loadtest/locustfile.py --host http://localhost:3000
+```
+
 ## Key Design Choices
 
 - Tenant isolation is enforced in database queries and authorization helpers, not only in UI state.
@@ -77,5 +89,6 @@ docker run --rm -p 3000:3000 --env-file .env opsflow   # runs migrate deploy, th
 - `src/lib` - auth, permissions, database, Redis, logging, pagination, validation
 - `src/server/jobs` - BullMQ queue and worker setup
 - `src/server/realtime` - Socket.IO server
+- `loadtest/` - Locust load test
 - `prisma/schema.prisma` - database model and indexes
 - `docs/ARCHITECTURE.md` - deeper system notes
